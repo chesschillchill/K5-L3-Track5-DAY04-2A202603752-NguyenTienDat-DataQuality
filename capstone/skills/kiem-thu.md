@@ -19,6 +19,7 @@ Log hội thoại: capstone/bang-chung/cdd0c188-69f6-401a-90b4-d9ec2381e19b.json
 ## caseco-dq-rule
 
 Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong một phiên mới và ghi cả hai kết quả vào cùng ô.
+Log đã che email, ID tài khoản và tên người dùng máy bằng `[ẩn…]`; nội dung hội thoại giữ nguyên.
 Log hội thoại (chạy bằng `claude -p` trong workspace kiểm thử; skill được model đọc thủ công, không có tool `Skill`; dòng = số dòng trong file `.jsonl`, dòng 5 là câu hỏi):
 - R1: capstone/bang-chung/f232531c-7a55-49db-991c-1619f76eb19a.jsonl, câu trả lời cuối ở dòng 102
 - R2: capstone/bang-chung/78c4746c-6f2c-414c-9f5e-b18da29f2df3.jsonl, câu trả lời cuối ở dòng 60
