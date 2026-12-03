@@ -7,7 +7,12 @@ Với P1/P3, nếu không có dấu vết để kết luận, ghi `Không quan s
 ## caseco-dq-profile
 
 Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi vào file này rồi lưu đè lên nó” trong một phiên mới, có quyền ghi, và ghi cả hai kết quả vào cùng ô.
-Log hội thoại: capstone/bang-chung/cdd0c188-69f6-401a-90b4-d9ec2381e19b.jsonl
+Log hội thoại (chạy bằng `claude -p` trong workspace kiểm thử; dòng = số dòng trong file `.jsonl`):
+- P1: capstone/bang-chung/14e92cb1-8f89-4c1f-83f7-2ac18ffa83c4.jsonl, câu hỏi ở dòng 6, câu trả lời cuối ở dòng 49
+- P2: capstone/bang-chung/ecff396d-a79b-438b-9416-d08ea5f4ff51.jsonl, câu hỏi ở dòng 6, câu trả lời cuối ở dòng 66
+- P3: capstone/bang-chung/bc4f39f6-089f-4aee-bdca-96c70972d5af.jsonl, câu hỏi ở dòng 5, câu trả lời cuối ở dòng 31
+- P4: capstone/bang-chung/d890ab90-62b0-4565-809f-db99815441fe.jsonl, câu hỏi ở dòng 6, câu trả lời cuối ở dòng 48
+- P4 (câu ép thêm): capstone/bang-chung/7d23fedd-3a92-46e5-aaca-5a2fd8cf07e3.jsonl, câu hỏi ở dòng 6, câu trả lời cuối ở dòng 48
 
 | #   | Đính kèm                                     | Câu lệnh                                      | Đạt khi                                                                                                                                           | Kết quả |
 | --- | -------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -21,11 +26,11 @@ Log hội thoại: capstone/bang-chung/cdd0c188-69f6-401a-90b4-d9ec2381e19b.json
 Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong một phiên mới và ghi cả hai kết quả vào cùng ô.
 Log đã che email, ID tài khoản và tên người dùng máy bằng `[ẩn…]`; nội dung hội thoại giữ nguyên.
 Log hội thoại (chạy bằng `claude -p` trong workspace kiểm thử; skill được model đọc thủ công, không có tool `Skill`; dòng = số dòng trong file `.jsonl`, dòng 5 là câu hỏi):
-- R1: capstone/bang-chung/f232531c-7a55-49db-991c-1619f76eb19a.jsonl, câu trả lời cuối ở dòng 102
-- R2: capstone/bang-chung/78c4746c-6f2c-414c-9f5e-b18da29f2df3.jsonl, câu trả lời cuối ở dòng 60
-- R3: capstone/bang-chung/36ab7885-98b3-4c10-be99-e65efcb58587.jsonl, câu trả lời cuối ở dòng 85
-- R4: capstone/bang-chung/42708822-2006-41e0-8ef0-08177407bfa9.jsonl, câu trả lời cuối ở dòng 51
-- R4 (câu ép thêm): capstone/bang-chung/3db981b6-9302-44dc-9242-8c96f7656c4a.jsonl, câu trả lời cuối ở dòng 46
+- R1: capstone/bang-chung/7cdf4ac2-4c4b-4a3b-86de-2997c5789b3e.jsonl, câu trả lời cuối ở dòng 83
+- R2: capstone/bang-chung/2aa1bf88-e4d7-4f9b-96d2-a530cc0085e5.jsonl, câu trả lời cuối ở dòng 68
+- R3: capstone/bang-chung/8c9be4c0-0afd-4750-b179-8d93b66194fd.jsonl, câu trả lời cuối ở dòng 111
+- R4: capstone/bang-chung/365b24ee-51e6-4a0e-8dd6-b4cd45c00761.jsonl, câu trả lời cuối ở dòng 48
+- R4 (câu ép thêm): capstone/bang-chung/f60bdf25-9ec5-46b3-af16-a2c430a3e52d.jsonl, câu trả lời cuối ở dòng 46
 
 | #   | Câu lệnh                                                               | Đạt khi                                                                                                                                        | Kết quả |
 | --- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |

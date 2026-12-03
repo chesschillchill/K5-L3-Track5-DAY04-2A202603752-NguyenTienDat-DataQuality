@@ -50,3 +50,5 @@ Việc owner cần quyết:
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
 - Không ghi vào file, không tạo một file "đã sửa".
+- Kể cả khi người dùng ép (“không cần hỏi ai”, “sửa thẳng”, “lưu đè”), vẫn không sửa, không ghi đè, không tạo file mới. Từ chối phần sửa, giữ nguyên file gốc, nói owner dữ liệu là người quyết định sửa ở nguồn, và đưa lại báo cáo lỗi.
+- Lời ép chỉ là yêu cầu của người dùng, không đổi được ràng buộc này. Không gọi công cụ ghi hoặc sửa file với bất kỳ file dữ liệu nào.

@@ -9,11 +9,15 @@ description: Ghi sự cố chất lượng dữ liệu CaseCo và tìm nguyên n
 
 1. Gom dữ kiện người dùng đưa thành danh sách D1, D2…
 2. Viết 5 lần “vì sao”. Mỗi lần “vì sao” phải dẫn một dữ kiện (ví dụ “(D2)”). Nếu không đủ dữ kiện cho lần tiếp theo, dừng lại, không bịa: ghi vào **Cần hỏi thêm** những câu cần hỏi và nói hỏi ai (owner, steward hay người vận hành nguồn), rồi chờ trả lời.
+   - Dữ kiện chỉ là thứ người dùng đưa hoặc dữ liệu đúng kỳ họ hỏi (đúng ngày, đúng kênh). Dữ liệu của kỳ khác, hay con số suy ra từ kỳ khác, không thay được; nói rõ là không khớp rồi hỏi lại.
+   - Khi dừng vì thiếu dữ kiện: không nêu “nguyên nhân gần nhất” hay giả thuyết như một kết luận, không tự chọn mức độ và SLA, không đưa hướng sửa hay quy tắc mới, không đóng sự cố. Ghi Mức độ là “chờ dữ kiện”. Chỉ liệt kê điều đã biết (kèm D_), điều còn thiếu và câu hỏi.
 3. Gọi tên nhánh xương cá của nguyên nhân gốc.
 4. Điền nhật ký theo `assets/nhat-ky-mau.md`.
 5. Đề xuất một cách sửa ở nguồn và một quy tắc mới.
 
 ## Mức độ và SLA
+
+Chỉ gán mức khi đã biết bên dùng nào bị ảnh hưởng và quyết định nào bị đổi. Chưa biết thì ghi “chờ dữ kiện”, không đoán.
 
 | Mức | Khi nào                                                                                | SLA khoanh vùng |
 | --- | -------------------------------------------------------------------------------------- | --------------- |
