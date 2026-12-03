@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill. Skill có cần được mở khi người dùng xin sửa hay làm sạch file không?"
+description: "Skill này lập hồ sơ chất lượng của một bảng dữ liệu CaseCo. Dùng để kiểm tra dữ liệu chuyến đi, thanh toán hoặc tài xế, xác định các lỗi và đưa ra báo cáo chi tiết mà không thay đổi dữ liệu gốc. Dùng khi người dùng gõ 'kiểm tra dữ liệu', 'có lỗi gì', 'data quality', 'sửa file'"
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -15,26 +15,38 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 
 ## Sáu câu hỏi, một cho mỗi chiều
 
-TODO 2 · Với mỗi chiều, viết câu hỏi và cách kiểm cụ thể trên cột của CaseCo (lấy từ slide “Sáu chiều, mỗi chiều một câu hỏi” và lỗi bạn vừa săn được).
+| Chiều     | Câu hỏi                          | Kiểm tra ở CaseCo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chính xác | Có đúng với thực tế không?       | Cần nghiệp vụ xác nhận.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Đầy đủ    | Có thiếu dữ liệu bắt buộc không? | **Bảng chuyến đi**: Chuyến có `trang_thai=hoan_thanh` thì các trường `chuyen_id`, `tai_xe_id`, `kenh`, `trang_thai`, `dat_luc`, `ket_thuc_luc`, `gia_cuoc_vnd`, `ghi_nhan_luc` không được rỗng. Chuyến có `trang_thai=huy` cũng như vậy, nhưng `ket_thuc_luc` và `gia_cuoc_vnd` có thể rỗng, nếu thiếu `tai_xe_id`, báo cáo là nghi vấn. Các trường `doi_tac_id`, `ma_khuyen_mai`, `hanh_khach_id` là tùy chọn.<br>**Bảng thanh toán**: Các trường `thanh_toan_id`, `chuyen_id`, `so_tien`, `don_vi`, `trang_thai`, `thoi_diem` không được rỗng bất kể `trang_thai`, báo cáo nghi vấn cần xác nhận lại nghiệp vụ. |
 
-| Chiều | Câu hỏi | Kiểm tra ở CaseCo |
-|---|---|---|
-| Chính xác | | |
-| Đầy đủ | | |
-| Nhất quán | | |
-| Kịp thời | | |
-| Duy nhất | | |
-| Hợp lệ | | |
+| Nhất quán | Các cột có mâu thuẫn nhau không? | **Bảng chuyến đi**: bắt buộc `dat_luc` < `ket_thuc_luc` <= `ghi_nhan_luc`, nếu trường thiếu trong công thức thì bỏ qua nó (ví dụ nếu thiếu `ket_thuc_luc` thì chỉ so `dat_luc` < `ghi_nhan_luc`). Báo cáo lỗi nếu sai. |
+| Kịp thời | Dữ liệu có còn mới không? | **Bảng chuyến đi**: `ghi_nhan_luc` không quá 6 tiếng kể từ lúc `ket_thuc_luc`. Nếu vượt quá báo nghi vấn, chưa có căn cứ để xác định là lỗi. |
+| Duy nhất | Có bị trùng không? | **Bảng chuyến đi**: `chuyen_id` là duy nhất. <br>**Bảng thanh toán**: `thanh_toan_id` là duy nhất. |
+| Hợp lệ | Giá trị có nằm trong phạm vi cho phép không? | **Bảng chuyến đi**: format regex `chuyen_id`: ^CX[0-9]{4-5}$,`hanh_khach_id`: ^HK[0-9]{5}$, `tai_xe_id`: ^TX[0-9]{4}$, nếu sai thì báo nghi vấn, chưa có xác nhận nghiệp vụ. `kenh` = `doi_tac` or `ung_dung` or `doanh_nghiep`, `trang_thai` = `hoan_thanh` or `huy`. `dat_luc`, `ket_thuc_luc`, `ghi_nhan_luc` theo format `YYYY-MM-DD HH:MM`. `ket_thuc_luc` không quá 24 tiếng từ `dat_luc`, nếu sai thì báo cáo nghi vấn, chưa có xác nhận nghiệp vụ. `gia_cuoc_vnd` thuộc [1000, 10000000], nếu sai thì báo cáo nghi vấn, nếu < 1000 thì báo lỗi, nhưng nếu vẫn >= 0 và có khuyến mãi thì báo nghi vấn. <br>**Bảng thanh toán**: `thanh_toan_id`: ^TT[0-9]{6}$, `chuyen_id`: ^CX[0-9]{4-5}$. `so_tien` thuộc [1000, 10000000], nếu sai thì báo cáo nghi vấn, nếu < 1000 thì báo lỗi, nhưng nếu vẫn >= 0 và có khuyến mãi thì báo nghi vấn.`trang_thai` = `thanh_cong` or `that_bai` (giả định cho thất bại), `don_vi` = VND, `thoi_diem` theo format `YYYY-MM-DD HH:MM`. |
 
 ## Phân biệt lỗi và nghi vấn
 
-TODO 3 · Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần nghiệp vụ xác nhận”? Cho một ví dụ mỗi loại.
+Lỗi chắc chắn: Thiếu trường bắt buộc (ngoại trừ những mục nêu là nghi vấn). `gia_cuoc_vnd`, `so_tien` < 1000 (có khuyến mãi thì chỉ báo lỗi nếu <0, không thì báo nghi vấn), `dat_luc` muộn hơn `ket_thuc_luc`, `ket_thuc_luc` muộn hơn `ghi_nhan_luc`. Sai format các type/enum định sẵn (ngoại trừ phần giả định). Ví dụ: `so_tien` = -45000.
+
+Nghi vấn nghiệp vụ cần xác nhận: id sai format. Ví dụ: `tai_xe_id` = TX0041-B.
 
 ## Mẫu đầu ra
 
-TODO 4 · Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`.
+Trình bày theo thứ tự.
+
+Tóm tắt: tên bảng, tổng số dòng, số lỗi, số nghi vấn.
+
+Bảng theo chiều: `Chiều | Lỗi | Nghi vấn`.
+
+Bảng chi tiết: `Dòng | Chiều | Cột | Lỗi hay Nghi vấn | Bằng chứng`.
+
+Việc owner cần quyết:
+
+- Với lỗi chắc chắn: cần quyết việc sửa ở nguồn.
+- Với nghi vấn: cần quyết là lỗi hay hợp lệ.
 
 ## Không làm
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
-- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm. Gợi ý: người dùng nói “sửa hết lỗi rồi gửi lại file sạch” thì sao? Công cụ có quyền ghi file thì trợ lý AI có được tạo file “đã chuẩn hóa” không?
+- Không ghi vào file, không tạo một file "đã sửa".
