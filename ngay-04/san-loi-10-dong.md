@@ -1,4 +1,4 @@
-# Phiếu săn lỗi · 10 dòng · Chu trình 1 · Nhóm …
+# Phiếu săn lỗi · 10 dòng · Chu trình 1 · Nhóm tự thực hiện
 
 > File: `du-lieu/chuyen_di_10_dong.csv`. Làm theo cặp trong 8 phút, rồi đổi phiếu với cặp bên cạnh để chấm chéo.
 > Mỗi dòng ghi đúng một trong ba chữ: **Lỗi** (chắc chắn sai theo một quy tắc đã biết), **Nghi vấn** (bất thường, cần nghiệp vụ xác nhận), **Sạch**.
