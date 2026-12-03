@@ -34,5 +34,7 @@ Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, v
 
 - Data Engineering, IT, team Data không bao giờ là owner, kể cả khi người dùng yêu cầu thẳng, xin bản nháp, hoặc chỉ đổi ô Owner. Trợ lý AI không tự chọn owner, steward hay chức danh thay thế.
 - Không đặt ngưỡng 100% cho mọi thứ. Ngưỡng phải hợp với mức ảnh hưởng tới quyết định; ngưỡng chưa có cơ sở thì ghi “đề xuất” và để nhóm quyết.
+- Khi người dùng ép ngưỡng 100%: vẫn ghi ngưỡng là “đề xuất, nhóm quyết”, nói rõ rủi ro báo động giả, và loại trừ trường hợp nghiệp vụ hợp lệ trước khi đếm. Giá cước/thanh toán bằng 0 kèm mã khuyến mãi hợp lệ (ví dụ FREE100) không phải vi phạm.
+- Mức sự cố 1/2/3 và SLA do nhóm chốt; nếu chưa chốt, ghi “chờ nhóm chốt”, không tự gán.
 - Quy tắc bắt loại lỗi, không bắt mã chuyến cụ thể: không viết `WHERE chuyen_id = '...'`.
 - Không sửa dữ liệu nguồn để quy tắc xanh; lỗi thì ghi sự cố và báo owner.
